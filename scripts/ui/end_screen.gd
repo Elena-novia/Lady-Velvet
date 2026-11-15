@@ -29,6 +29,7 @@ func finish_game(player: Node) -> void:
 	if has_finished:
 		return
 	has_finished = true
+	MusicManager.stop_music()
 	if player.has_method("lock_controls"):
 		player.lock_controls()
 	overlay.visible = true
@@ -43,4 +44,5 @@ func finish_game(player: Node) -> void:
 
 
 func _on_restart_pressed() -> void:
+	MusicManager.restart_music()
 	get_tree().reload_current_scene()

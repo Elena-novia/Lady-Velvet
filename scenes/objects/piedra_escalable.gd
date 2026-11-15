@@ -68,6 +68,15 @@ func get_climb_speed() -> float:
 	return climb_speed
 
 
+func get_climb_top_limit(local_player_half_height: float) -> float:
+	# The feet must clear the actual solid top before walking inward is possible.
+	# Keep any larger clearance already configured on an individual stone.
+	var y_scale := maxf(global_transform.y.length(), 0.001)
+	var configured_limit: float = $TopAnchor.position.y + local_player_half_height
+	var collision_limit := STONE_TOP - local_player_half_height - 2.0 / y_scale
+	return minf(configured_limit, collision_limit)
+
+
 func can_player_climb_from(world_position: Vector2, area: Area2D) -> bool:
 	if not climb_enabled or area == null:
 		return false

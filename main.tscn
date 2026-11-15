@@ -14,17 +14,42 @@
 [ext_resource type="Texture2D" uid="uid://bfv203v783hg6" path="res://assets/salida.png" id="13_salida"]
 [ext_resource type="AudioStream" uid="uid://cqxbbjh66mxof" path="res://Music/Pasos.mp3" id="14_footsteps"]
 [ext_resource type="AudioStream" uid="uid://dh1f4p1tt12tv" path="res://Music/Escalar.mp3" id="15_climb"]
+[ext_resource type="AudioStream" uid="uid://bstinw5dohcq" path="res://Music/salto.mp3" id="16_jump"]
+[ext_resource type="AudioStream" uid="uid://bslrgo3t1vt2n" path="res://Music/Viento.mp3" id="17_wind"]
+[ext_resource type="AudioStream" uid="uid://d1fkt8x4rr006" path="res://Music/Caida.mp3" id="18_landing"]
+[ext_resource type="Script" uid="uid://k2cu13o04vt7" path="res://scripts/character/velvet_sprite.gd" id="19_velvet_sprite"]
+[ext_resource type="SpriteFrames" uid="uid://3t1iwwc5tybc" path="res://assets/character/renewed/character_frames.tres" id="20_character_frames"]
+[ext_resource type="Shader" uid="uid://cpshny7qbijaj" path="res://assets/character/renewed/clean_edge.gdshader" id="21_clean_edge"]
+[ext_resource type="Shader" uid="uid://dt045n6v4u8dc" path="res://assets/environment/environment_blur.gdshader" id="22_environment_blur"]
+[ext_resource type="Script" uid="uid://bvv017ysqyrfp" path="res://scripts/environment/environment_blur.gd" id="23_environment_blur_script"]
+
+[sub_resource type="ShaderMaterial" id="BackgroundBlurMaterial"]
+shader = ExtResource("22_environment_blur")
+shader_parameter/blur_px = 2.0
+
+[sub_resource type="ShaderMaterial" id="MiddleBlurMaterial"]
+shader = ExtResource("22_environment_blur")
+shader_parameter/blur_px = 1.5
+
+[sub_resource type="ShaderMaterial" id="ForegroundBlurMaterial"]
+shader = ExtResource("22_environment_blur")
+shader_parameter/blur_px = 1.0
+
+[sub_resource type="ShaderMaterial" id="CharacterEdgeMaterial"]
+shader = ExtResource("21_clean_edge")
 
 [sub_resource type="RectangleShape2D" id="PlayerShape"]
 size = Vector2(56, 128)
 
 [node name="Main" type="Node2D" unique_id=1389211590]
+script = ExtResource("23_environment_blur_script")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1122087819]
 z_index = -100
 scroll_scale = Vector2(0.15, 0.25)
 
 [node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=1122087820]
+material = SubResource("BackgroundBlurMaterial")
 position = Vector2(2955, -76)
 scale = Vector2(4, 4)
 texture = ExtResource("3_background")
@@ -34,17 +59,20 @@ z_index = -50
 scroll_scale = Vector2(0.35, 0.45)
 
 [node name="AntesDelFondoImage" type="Sprite2D" parent="AntesDelFondo" unique_id=1122087822]
+material = SubResource("MiddleBlurMaterial")
 position = Vector2(870, -37.999996)
 scale = Vector2(0.9845199, 0.98451966)
 texture = ExtResource("7_antes_del_fondo")
 
 [node name="AntesDelFondoImage2" type="Sprite2D" parent="AntesDelFondo" unique_id=1183568255]
-position = Vector2(3151, -21.000004)
+material = SubResource("MiddleBlurMaterial")
+position = Vector2(3168.9998, -122.000015)
 scale = Vector2(0.9845199, 0.98451966)
 texture = ExtResource("7_antes_del_fondo")
 
 [node name="AntesDelFondoImage3" type="Sprite2D" parent="AntesDelFondo" unique_id=354668536]
-position = Vector2(5680, -479)
+material = SubResource("MiddleBlurMaterial")
+position = Vector2(5696, -746)
 scale = Vector2(0.9845199, 0.98451966)
 texture = ExtResource("7_antes_del_fondo")
 
@@ -53,27 +81,32 @@ z_index = 20
 scroll_scale = Vector2(1.1, 1.05)
 
 [node name="DelanteImage" type="Sprite2D" parent="Delante" unique_id=2000000002]
+material = SubResource("ForegroundBlurMaterial")
 position = Vector2(695, 473)
 scale = Vector2(1.1460707, 1.1460706)
 texture = ExtResource("11_delante")
 
 [node name="DelanteImage5" type="Sprite2D" parent="Delante" unique_id=739561352]
+material = SubResource("ForegroundBlurMaterial")
 position = Vector2(3491, 1404)
 rotation = -3.1415927
 scale = Vector2(3.726, 3.726)
 texture = ExtResource("11_delante")
 
 [node name="DelanteImage2" type="Sprite2D" parent="Delante" unique_id=483394920]
+material = SubResource("ForegroundBlurMaterial")
 position = Vector2(3229, 473)
 scale = Vector2(1.1460707, 1.1460706)
 texture = ExtResource("11_delante")
 
 [node name="DelanteImage4" type="Sprite2D" parent="Delante" unique_id=844497536]
+material = SubResource("ForegroundBlurMaterial")
 position = Vector2(5769, 473)
 scale = Vector2(1.1460707, 1.1460706)
 texture = ExtResource("11_delante")
 
 [node name="DelanteImage3" type="Sprite2D" parent="Delante" unique_id=209154724]
+material = SubResource("ForegroundBlurMaterial")
 position = Vector2(6502.9995, 479.00006)
 scale = Vector2(1.431, 1.431)
 texture = ExtResource("11_delante")
@@ -108,17 +141,24 @@ scale = Vector2(0.35, 0.35)
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1659112505 groups=["player"]]
 position = Vector2(0, 256)
+floor_snap_length = 6.0
 script = ExtResource("1_player")
 
 [node name="Visual" type="AnimatedSprite2D" parent="Player" unique_id=1746233689]
-position = Vector2(0, -8)
-scale = Vector2(0.65, 0.65)
+texture_filter = 4
+material = SubResource("CharacterEdgeMaterial")
+scale = Vector2(0.6, 0.6)
+sprite_frames = ExtResource("20_character_frames")
+animation = &"idle"
+offset = Vector2(0, 6.666667)
+script = ExtResource("19_velvet_sprite")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=378724155]
 shape = SubResource("PlayerShape")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=404953326]
 position = Vector2(0, -80)
+process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
@@ -128,9 +168,9 @@ offset_left = -65.0
 offset_top = -126.0
 offset_right = 65.0
 offset_bottom = -96.0
-theme_override_colors/font_color = Color(1, 0.91, 0.65, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.1, 0.12, 1)
-theme_override_constants/outline_size = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0392, 0.0353, 0.051, 1)
+theme_override_constants/outline_size = 3
 text = "E - Climb"
 horizontal_alignment = 1
 
@@ -143,6 +183,20 @@ volume_db = -4.0
 [node name="ClimbSFX" type="AudioStreamPlayer" parent="Player" unique_id=915282181]
 stream = ExtResource("15_climb")
 volume_db = -10.0
+
+[node name="JumpSFX" type="AudioStreamPlayer" parent="Player" unique_id=1893228947]
+stream = ExtResource("16_jump")
+bus = &"SFX"
+
+[node name="WindSFX" type="AudioStreamPlayer" parent="Player" unique_id=207120363]
+stream = ExtResource("17_wind")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="LandingSFX" type="AudioStreamPlayer" parent="Player" unique_id=1424775013]
+stream = ExtResource("18_landing")
+volume_db = 2.0
+bus = &"SFX"
 
 [node name="BlackFloorStart" parent="." unique_id=1081104099 instance=ExtResource("9_black_floor")]
 position = Vector2(-255, 620)
@@ -190,8 +244,8 @@ position = Vector2(2031, 834.00006)
 scale = Vector2(3, 3)
 
 [node name="BlackFloor" parent="." unique_id=1467110145 instance=ExtResource("9_black_floor")]
-position = Vector2(6715, 50)
-scale = Vector2(1, 17)
+position = Vector2(6532.0005, 62)
+scale = Vector2(0.535, 17.01)
 
 [node name="BlackFloor2" parent="." unique_id=1874010630 instance=ExtResource("9_black_floor")]
 position = Vector2(4679.0005, 355)
@@ -214,5 +268,13 @@ position = Vector2(5859.9995, -806)
 scale = Vector2(0.34, 0.34)
 
 [node name="DeathZone2" parent="." unique_id=13846599 instance=ExtResource("10_death_zone")]
-position = Vector2(5721.9995, 431.00003)
+position = Vector2(5712.9995, -49.00009)
 scale = Vector2(5.36, 1.12)
+
+[node name="BlackFloor3" parent="." unique_id=1129449490 instance=ExtResource("9_black_floor")]
+position = Vector2(-536, 288)
+scale = Vector2(0.48, 32.455)
+
+[node name="DeathZone3" parent="." unique_id=395879454 instance=ExtResource("10_death_zone")]
+position = Vector2(7257.9995, -42.999992)
+scale = Vector2(3.785, 1.275)

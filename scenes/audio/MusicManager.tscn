@@ -1,9 +1,24 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="AudioStreamMP3" path="res://Music/menieldm-shadows-beneath-the-keep-495833.mp3" id="1_music"]
 [ext_resource type="Script" path="res://scripts/audio/music_manager.gd" id="2_script"]
+[ext_resource type="AudioStreamMP3" path="res://Music/Dramatic.mp3" id="3_dramatic"]
+[ext_resource type="AudioStreamMP3" path="res://Music/RisaFemenina.mp3" id="4_female_laugh"]
+[ext_resource type="AudioStreamMP3" path="res://Music/desaparecer.mp3" id="5_disappear"]
 
 [node name="MusicManager" type="AudioStreamPlayer"]
 stream = ExtResource("1_music")
 volume_db = -2.0
 script = ExtResource("2_script")
+
+[node name="DramaticPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_dramatic")
+volume_db = -5.0
+
+[node name="FemaleLaughPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_female_laugh")
+volume_db = 0.0
+
+[node name="DisappearPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_disappear")
+volume_db = 0.0
