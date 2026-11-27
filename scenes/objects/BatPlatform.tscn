@@ -72,7 +72,7 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="BackpackPlatformShape"]
 resource_local_to_scene = true
-size = Vector2(258, 8)
+size = Vector2(364, 10.549995)
 
 [node name="BatPlatform" type="AnimatableBody2D" unique_id=206739930]
 script = ExtResource("1_movement")
@@ -84,7 +84,7 @@ animation = &"fly"
 autoplay = "fly"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1301590603]
-position = Vector2(6, -140.45)
+position = Vector2(12, -141.725)
 shape = SubResource("BackpackPlatformShape")
 one_way_collision = true
 one_way_collision_margin = 8.0

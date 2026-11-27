@@ -7,6 +7,7 @@ extends AnimatableBody2D
 @export_range(1.0, 5000.0, 1.0) var turning_acceleration: float = 500.0
 @export_enum("Left", "Right") var initial_direction: int = 1
 @export var auto_direction_from_position: bool = false
+@export var reverse_auto_direction: bool = false
 @export_range(100.0, 3000.0, 25.0) var audio_hearing_distance: float = 900.0
 @export_range(0.0, 2500.0, 25.0) var audio_full_volume_distance: float = 200.0
 @export_range(0.1, 20.0, 0.1) var audio_fade_speed: float = 4.0
@@ -30,7 +31,10 @@ func _ready() -> void:
 	_origin_x = global_position.x
 	if auto_direction_from_position:
 		var midpoint_x := _get_level_route_midpoint_x()
-		if _origin_x > midpoint_x:
+		var starts_toward_right := _origin_x <= midpoint_x
+		if reverse_auto_direction:
+			starts_toward_right = not starts_toward_right
+		if not starts_toward_right:
 			_direction = -1.0
 			_left_limit = _origin_x - horizontal_travel_distance
 			_right_limit = _origin_x

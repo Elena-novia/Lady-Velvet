@@ -50,8 +50,8 @@ scroll_scale = Vector2(0.15, 0.25)
 
 [node name="BackgroundImage" type="Sprite2D" parent="Background" unique_id=1122087820]
 material = SubResource("BackgroundBlurMaterial")
-position = Vector2(2955, -76)
-scale = Vector2(4, 4)
+position = Vector2(4101.0786, -398.5)
+scale = Vector2(4.962687, 4.9626865)
 texture = ExtResource("3_background")
 
 [node name="AntesDelFondo" type="Parallax2D" parent="." unique_id=1122087821]
@@ -72,9 +72,43 @@ texture = ExtResource("7_antes_del_fondo")
 
 [node name="AntesDelFondoImage3" type="Sprite2D" parent="AntesDelFondo" unique_id=354668536]
 material = SubResource("MiddleBlurMaterial")
-position = Vector2(5696, -746)
+position = Vector2(5695.585, -1343.3378)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("7_antes_del_fondo")
+
+[node name="DarkOverlay1" type="Sprite2D" parent="AntesDelFondo" unique_id=2000267041]
+modulate = Color(0, 0, 0, 0.35)
+position = Vector2(870, -37.999996)
 scale = Vector2(0.9845199, 0.98451966)
 texture = ExtResource("7_antes_del_fondo")
+
+[node name="DarkOverlay2" type="Sprite2D" parent="AntesDelFondo" unique_id=1359210082]
+modulate = Color(0, 0, 0, 0.35)
+position = Vector2(3168.9998, -122.000015)
+scale = Vector2(0.9845199, 0.98451966)
+texture = ExtResource("7_antes_del_fondo")
+
+[node name="DarkOverlay3" type="Sprite2D" parent="AntesDelFondo" unique_id=1483588104]
+modulate = Color(0, 0, 0, 0.35)
+position = Vector2(5695.585, -1343.3378)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("7_antes_del_fondo")
+
+[node name="DelanteImage2" type="Sprite2D" parent="AntesDelFondo" unique_id=796494617]
+material = SubResource("MiddleBlurMaterial")
+position = Vector2(4063, -2534)
+scale = Vector2(4.621, 4.621)
+texture = ExtResource("11_delante")
+
+[node name="DelanteImage2DarkOverlay" type="Sprite2D" parent="AntesDelFondo" unique_id=1836656525]
+modulate = Color(0, 0, 0, 0.35)
+position = Vector2(4063, -2534)
+scale = Vector2(4.621, 4.621)
+texture = ExtResource("11_delante")
+
+[node name="BlackFloor6" parent="." unique_id=760865893 instance=ExtResource("9_black_floor")]
+position = Vector2(5493, -296)
+scale = Vector2(0.155, 22.34)
 
 [node name="Delante" type="Parallax2D" parent="." unique_id=2000000001]
 z_index = 20
@@ -116,7 +150,7 @@ position = Vector2(1, 206)
 portal_texture = ExtResource("12_entrada")
 
 [node name="ExitPortal" parent="." unique_id=1753301052 instance=ExtResource("5_portal")]
-position = Vector2(6689, -1170)
+position = Vector2(6689, -1458)
 portal_type = 1
 portal_texture = ExtResource("13_salida")
 
@@ -230,13 +264,14 @@ position = Vector2(6526, -440)
 scale = Vector2(0.57, 0.57)
 
 [node name="BatPlatform2" parent="." unique_id=527230746 instance=ExtResource("8_floating_platform")]
-position = Vector2(4101, -405)
+position = Vector2(3656, -298)
 scale = Vector2(0.35, 0.35)
 horizontal_travel_distance = 338.0
 auto_direction_from_position = true
+reverse_auto_direction = true
 
 [node name="BatPlatform3" parent="." unique_id=868484048 instance=ExtResource("8_floating_platform")]
-position = Vector2(1938.0001, -24.999996)
+position = Vector2(1938.0001, -105)
 scale = Vector2(0.34, 0.34)
 
 [node name="DeathZone" parent="." unique_id=596790253 instance=ExtResource("10_death_zone")]
@@ -247,24 +282,20 @@ scale = Vector2(3, 3)
 position = Vector2(6532.0005, 62)
 scale = Vector2(0.535, 17.01)
 
-[node name="BlackFloor2" parent="." unique_id=1874010630 instance=ExtResource("9_black_floor")]
-position = Vector2(4679.0005, 355)
-scale = Vector2(0.895, 18.105)
-
 [node name="BatPlatform4" parent="." unique_id=1887541458 instance=ExtResource("8_floating_platform")]
 position = Vector2(5096, -980)
 scale = Vector2(0.34, 0.34)
 
 [node name="PiedraEscalable3" parent="." unique_id=221245507 instance=ExtResource("2_piedra")]
-position = Vector2(4586, -176)
+position = Vector2(4548.0005, -176)
 scale = Vector2(0.62, 0.62)
 
-[node name="BlackFloor6" parent="." unique_id=760865893 instance=ExtResource("9_black_floor")]
-position = Vector2(5480, -256.00006)
-scale = Vector2(0.155, 22.34)
+[node name="BlackFloor2" parent="." unique_id=1874010630 instance=ExtResource("9_black_floor")]
+position = Vector2(4679.0005, 355)
+scale = Vector2(0.895, 18.105)
 
 [node name="BatPlatform5" parent="." unique_id=883400618 instance=ExtResource("8_floating_platform")]
-position = Vector2(5859.9995, -806)
+position = Vector2(5857, -990.00006)
 scale = Vector2(0.34, 0.34)
 
 [node name="DeathZone2" parent="." unique_id=13846599 instance=ExtResource("10_death_zone")]
@@ -278,3 +309,7 @@ scale = Vector2(0.48, 32.455)
 [node name="DeathZone3" parent="." unique_id=395879454 instance=ExtResource("10_death_zone")]
 position = Vector2(7257.9995, -42.999992)
 scale = Vector2(3.785, 1.275)
+
+[node name="PiedraEscalable5" parent="." unique_id=1388373673 instance=ExtResource("2_piedra")]
+position = Vector2(6525, -730)
+scale = Vector2(0.57, 0.57)

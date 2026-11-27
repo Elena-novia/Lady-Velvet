@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 var has_finished: bool = false
+var restart_requested: bool = false
 
 @onready var overlay: Control = $Overlay
 @onready var panel_container: PanelContainer = $Overlay/CenterContainer/PanelContainer
@@ -43,6 +44,19 @@ func finish_game(player: Node) -> void:
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
+func _input(event: InputEvent) -> void:
+	if has_finished and event.is_action_pressed("jump"):
+		_restart_level()
+		get_viewport().set_input_as_handled()
+
+
 func _on_restart_pressed() -> void:
+	_restart_level()
+
+
+func _restart_level() -> void:
+	if restart_requested:
+		return
+	restart_requested = true
 	MusicManager.restart_music()
 	get_tree().reload_current_scene()

@@ -3,7 +3,7 @@ extends CharacterBody2D
 enum PlayerState { IDLE, WALK, JUMP, FALL, LAND, CLIMB, CLIMB_JUMP }
 
 @export var speed: float = 320.0
-@export var jump_velocity: float = -600.0
+@export var jump_velocity: float = -540.0
 @export var climb_speed: float = 100.0
 @export var climb_jump_horizontal_impulse: float = 420.0
 @export var climb_jump_vertical_impulse: float = 460.0
@@ -12,7 +12,7 @@ enum PlayerState { IDLE, WALK, JUMP, FALL, LAND, CLIMB, CLIMB_JUMP }
 @export var jump_hold_duration: float = 0.1
 @export_range(0.0, 1.0, 0.05) var jump_hold_gravity_scale: float = 0.55
 @export var air_acceleration: float = 1800.0
-@export var air_deceleration: float = 300.0
+@export var air_deceleration: float = 240.0
 @export var air_braking: float = 2200.0
 @export var max_air_horizontal_speed: float = 440.0
 @export_range(0.0, 2.0, 0.05) var climb_jump_air_control: float = 1.0
@@ -32,6 +32,7 @@ enum PlayerState { IDLE, WALK, JUMP, FALL, LAND, CLIMB, CLIMB_JUMP }
 
 var has_been_airborne: bool = false
 var can_climb: bool = false
+var climb_approach_consumed: bool = false
 var is_climbing: bool = false
 var climb_jump_active: bool = false
 var controls_enabled: bool = true
@@ -115,7 +116,10 @@ func _physics_process(delta: float) -> void:
 	var reachable_area := _get_nearest_reachable_climb_area()
 	can_climb = reachable_area != null
 	_update_climb_prompt()
-	if can_climb and Input.is_action_just_pressed("climb_interact"):
+	if not can_climb:
+		climb_approach_consumed = false
+	if can_climb and not climb_approach_consumed:
+		climb_approach_consumed = true
 		_begin_climbing(reachable_area)
 		return
 
@@ -628,7 +632,7 @@ func _try_step_onto_climbable_top() -> bool:
 
 
 func _update_climb_prompt() -> void:
-	climb_prompt.visible = can_climb and not is_climbing
+	climb_prompt.visible = false
 
 
 func _on_climb_area_body_entered(body: Node2D, area: Area2D) -> void:
